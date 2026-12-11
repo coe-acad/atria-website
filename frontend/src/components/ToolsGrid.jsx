@@ -35,7 +35,7 @@ export default function ToolsGrid({ tools, loading }) {
           </h2>
           <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-brand-purple via-brand-green to-brand-gold" />
           <p className="mx-auto mt-5 max-w-xl text-slate-500">
-            Four tools, one goal — click any card to launch the tool.
+            Four tools, one goal — watch a quick demo or open any tool.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ export default function ToolsGrid({ tools, loading }) {
             {tools.map((tool, i) => (
               <div
                 key={tool.id}
-                className="animate-fade-up"
+                className="animate-fade-up self-start"
                 style={{ animationDelay: `${i * 90}ms` }}
               >
                 <ToolCard tool={tool} />

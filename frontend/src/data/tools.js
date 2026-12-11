@@ -8,6 +8,7 @@ export const FALLBACK_TOOLS = [
     description:
       "Course Copilot is an AI-powered course creation assistant for educators. It helps you design a complete course from your own materials — from curriculum and lecture plans to assessments — and then grades your students' answer sheets for you, with scores and feedback you can review, edit and export.",
     url: "https://course-copilot.atriauniversity.ai/login",
+    video: "/videos/course-copilot.mp4",
     accent: "purple",
     status: "live",
   },
@@ -37,7 +38,8 @@ export const FALLBACK_TOOLS = [
     tagline: "Practice your viva with AI",
     description:
       "An AI examiner for viva practice. Viva Bot asks you questions on your subject, follows up on your answers, and gives instant feedback — so the real viva feels like a rerun.",
-    url: "#",
+    url: "https://www.convoed.com/teacher/classes",
+    note: "Faculty must first be added to the AU account by the admin before they can log in.",
     accent: "blue",
     status: "live",
   },
