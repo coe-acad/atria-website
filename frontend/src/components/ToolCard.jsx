@@ -59,37 +59,56 @@ export default function ToolCard({ tool }) {
           aria-label={`Play the ${tool.name} demo video`}
           className={`group/video relative block w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br ${accent.cover} focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white`}
         >
-          {/* First frame of the demo stands in for a poster image. The accent
-              gradient behind it shows through if the frame never paints. */}
-          <video
-            src={`${tool.video}#t=0.1`}
-            muted
-            playsInline
-            preload="metadata"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="aspect-video w-full object-cover transition duration-500 group-hover/video:scale-[1.04]"
-          />
+          {/* A supplied poster image when there is one, otherwise the demo's
+              first frame. The accent gradient behind shows through if neither
+              paints. */}
+          {tool.poster ? (
+            <img
+              src={tool.poster}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="aspect-video w-full object-cover transition duration-500 group-hover/video:scale-[1.04]"
+            />
+          ) : (
+            <video
+              src={`${tool.video}#t=0.1`}
+              muted
+              playsInline
+              preload="metadata"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="aspect-video w-full object-cover transition duration-500 group-hover/video:scale-[1.04]"
+            />
+          )}
 
-          {/* Darkens on hover so the play control keeps its contrast */}
-          <span className="absolute inset-0 bg-brand-dark/15 transition duration-300 group-hover/video:bg-brand-dark/35" />
+          {/* Kept subtle so artwork stays crisp; deepens on hover */}
+          <span className="absolute inset-0 bg-brand-dark/5 transition duration-300 group-hover/video:bg-brand-dark/25" />
 
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 shadow-xl ring-1 ring-black/5 transition duration-300 group-hover/video:scale-110 group-hover/video:bg-white">
+            {/* Dark fill + white ring: reads on pale posters and dark frames alike */}
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-dark/70 shadow-xl ring-2 ring-white/60 backdrop-blur-sm transition duration-300 group-hover/video:scale-110 group-hover/video:bg-brand-dark/90 group-hover/video:ring-white">
               <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="ml-0.5 text-brand-navy"
+                className="ml-0.5 text-white"
               >
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
           </span>
 
-          <span className="absolute bottom-3 left-4 flex items-center gap-1.5 rounded-full bg-brand-dark/55 px-2.5 py-1 font-display text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-            Watch demo
+          <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 rounded-full bg-brand-dark/55 px-2.5 py-1 font-display text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+              Watch demo
+            </span>
+            {tool.duration && (
+              <span className="rounded-full bg-brand-dark/55 px-2 py-1 font-display text-[11px] font-semibold tabular-nums text-white/90 backdrop-blur-sm">
+                {tool.duration}
+              </span>
+            )}
           </span>
         </button>
       )}
@@ -164,6 +183,7 @@ export default function ToolCard({ tool }) {
       {videoOpen && (
         <VideoModal
           src={tool.video}
+          poster={tool.poster}
           title={tool.name}
           tagline={tool.tagline}
           url={comingSoon ? null : tool.url}

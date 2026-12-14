@@ -9,6 +9,8 @@ export const FALLBACK_TOOLS = [
       "Course Copilot is an AI-powered course creation assistant for educators. It helps you design a complete course from your own materials — from curriculum and lecture plans to assessments — and then grades your students' answer sheets for you, with scores and feedback you can review, edit and export.",
     url: "https://course-copilot.atriauniversity.ai/login",
     video: "/videos/course-copilot.mp4",
+    poster: "/videos/course-copilot-poster.png",
+    duration: "1:29",
     accent: "purple",
     status: "live",
   },
@@ -19,6 +21,9 @@ export const FALLBACK_TOOLS = [
     description:
       "Test what you know with quick quizzes. Answer questions, get your score instantly, and hit retry to beat your last attempt — the fastest way to find your weak spots before an exam does.",
     url: "https://rehit.atriauniversity.ai/",
+    video: "/videos/rehit.mp4",
+    poster: "/videos/rehit-poster.png",
+    duration: "1:31",
     accent: "gold",
     status: "live",
   },

@@ -5,7 +5,14 @@ import { createPortal } from "react-dom";
  * Lightbox video player. Closes on Escape, on backdrop click, or via the
  * close button, and locks background scroll while open.
  */
-export default function VideoModal({ src, title, tagline, url, onClose }) {
+export default function VideoModal({
+  src,
+  poster,
+  title,
+  tagline,
+  url,
+  onClose,
+}) {
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -77,6 +84,7 @@ export default function VideoModal({ src, title, tagline, url, onClose }) {
         {/* max-h keeps the player inside short/landscape viewports */}
         <video
           src={src}
+          poster={poster}
           controls
           autoPlay
           playsInline

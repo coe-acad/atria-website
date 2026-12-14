@@ -1,25 +1,36 @@
 import ToolCard from "./ToolCard.jsx";
+import { FALLBACK_TOOLS } from "../data/tools.js";
 
-function SkeletonCard() {
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
+
+function SkeletonCard({ withCover }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-      <div className="flex items-start justify-between">
-        <div className="skeleton-shimmer h-14 w-14 rounded-xl" />
-        <div className="skeleton-shimmer h-6 w-20 rounded-full" />
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {/* Mirrors the real card's video cover so nothing jumps on load */}
+      {withCover && <div className="skeleton-shimmer aspect-video w-full" />}
+
+      <div className={`px-7 pb-7 ${withCover ? "pt-6" : "pt-7"}`}>
+        <div className="flex items-start justify-between">
+          <div className="skeleton-shimmer h-14 w-14 rounded-xl" />
+          <div className="skeleton-shimmer h-6 w-20 rounded-full" />
+        </div>
+        <div className="skeleton-shimmer mt-6 h-5 w-2/5 rounded-md" />
+        <div className="skeleton-shimmer mt-3 h-4 w-3/5 rounded-md" />
+        <div className="mt-5 space-y-2.5">
+          <div className="skeleton-shimmer h-3.5 w-full rounded-md" />
+          <div className="skeleton-shimmer h-3.5 w-11/12 rounded-md" />
+          <div className="skeleton-shimmer h-3.5 w-4/5 rounded-md" />
+        </div>
+        <div className="skeleton-shimmer mt-7 h-12 w-full rounded-xl" />
       </div>
-      <div className="skeleton-shimmer mt-6 h-5 w-2/5 rounded-md" />
-      <div className="skeleton-shimmer mt-3 h-4 w-3/5 rounded-md" />
-      <div className="mt-5 space-y-2.5">
-        <div className="skeleton-shimmer h-3.5 w-full rounded-md" />
-        <div className="skeleton-shimmer h-3.5 w-11/12 rounded-md" />
-        <div className="skeleton-shimmer h-3.5 w-4/5 rounded-md" />
-      </div>
-      <div className="skeleton-shimmer mt-7 h-12 w-full rounded-xl" />
     </div>
   );
 }
 
 export default function ToolsGrid({ tools, loading }) {
+  const count = (loading ? FALLBACK_TOOLS : tools).length;
+  const countWord = COUNT_WORDS[count] ?? count;
+
   return (
     <section
       id="tools"
@@ -35,14 +46,14 @@ export default function ToolsGrid({ tools, loading }) {
           </h2>
           <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-brand-purple via-brand-green to-brand-gold" />
           <p className="mx-auto mt-5 max-w-xl text-slate-500">
-            Four tools, one goal — watch a quick demo or open any tool.
+            {countWord} tools, one goal — watch a quick demo or open any tool.
           </p>
         </div>
 
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <SkeletonCard key={i} />
+            {FALLBACK_TOOLS.map((tool) => (
+              <SkeletonCard key={tool.id} withCover={Boolean(tool.video)} />
             ))}
           </div>
         ) : (
@@ -50,7 +61,7 @@ export default function ToolsGrid({ tools, loading }) {
             {tools.map((tool, i) => (
               <div
                 key={tool.id}
-                className="animate-fade-up self-start"
+                className="animate-fade-up"
                 style={{ animationDelay: `${i * 90}ms` }}
               >
                 <ToolCard tool={tool} />
