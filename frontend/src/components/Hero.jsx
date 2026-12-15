@@ -46,9 +46,9 @@ export default function Hero() {
           className="mx-auto mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-brand-gray"
           style={{ animationDelay: "180ms" }}
         >
-          A suite of learning tools built for Atria University — generate
-          course content, quiz yourself, run live class tests, and practice
-          your viva with AI. Pick a tool below to get started.
+          A suite of learning tools built for Atria University — build a full
+          course from your own materials, grade answer sheets, and quiz
+          yourself before an exam does. Pick a tool below to get started.
         </p>
 
         <div

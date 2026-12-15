@@ -3,6 +3,10 @@ import { FALLBACK_TOOLS } from "../data/tools.js";
 
 const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
 
+// Tools flagged `hidden` stay in the data (and in the API response) but are
+// kept off the home page. Drop the flag in tools.json / tools.js to restore one.
+const isVisible = (tool) => !tool.hidden;
+
 function SkeletonCard({ withCover }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -28,7 +32,9 @@ function SkeletonCard({ withCover }) {
 }
 
 export default function ToolsGrid({ tools, loading }) {
-  const count = (loading ? FALLBACK_TOOLS : tools).length;
+  const visibleTools = tools.filter(isVisible);
+  const skeletons = FALLBACK_TOOLS.filter(isVisible);
+  const count = (loading ? skeletons : visibleTools).length;
   const countWord = COUNT_WORDS[count] ?? count;
 
   return (
@@ -52,13 +58,13 @@ export default function ToolsGrid({ tools, loading }) {
 
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {FALLBACK_TOOLS.map((tool) => (
+            {skeletons.map((tool) => (
               <SkeletonCard key={tool.id} withCover={Boolean(tool.video)} />
             ))}
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {tools.map((tool, i) => (
+            {visibleTools.map((tool, i) => (
               <div
                 key={tool.id}
                 className="animate-fade-up"

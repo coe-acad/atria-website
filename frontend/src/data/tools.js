@@ -36,6 +36,8 @@ export const FALLBACK_TOOLS = [
     url: "https://checkpoint.atriauniversity.ai/",
     accent: "teal",
     status: "live",
+    // Kept in the data but not shown on the home page. Remove to bring back.
+    hidden: true,
   },
   {
     id: "viva-bot",
@@ -47,5 +49,7 @@ export const FALLBACK_TOOLS = [
     note: "Faculty must first be added to the AU account by the admin before they can log in.",
     accent: "blue",
     status: "live",
+    // Kept in the data but not shown on the home page. Remove to bring back.
+    hidden: true,
   },
 ];

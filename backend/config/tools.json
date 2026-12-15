@@ -30,7 +30,8 @@
     "description": "Checkpoint is a simple way to run a test with your class. Share one link, students type their name, and everyone starts together. You watch the answers arrive live and see who's struggling while the test is still on.",
     "url": "https://checkpoint.atriauniversity.ai/",
     "accent": "teal",
-    "status": "live"
+    "status": "live",
+    "hidden": true
   },
   {
     "id": "viva-bot",
@@ -40,6 +41,7 @@
     "url": "https://www.convoed.com/teacher/classes",
     "note": "Faculty must first be added to the AU account by the admin before they can log in.",
     "accent": "blue",
-    "status": "live"
+    "status": "live",
+    "hidden": true
   }
 ]
